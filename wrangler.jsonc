@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "claude-exam",
+  "compatibility_date": "2026-12-01",
+  // 公開経路をカスタムドメインに一本化するため、*.workers.dev の URL は無効にする
+  "workers_dev": false,
+  // Worker スクリプトは持たず、vite build の成果物を静的アセットとして配信するだけの構成
+  "assets": {
+    "directory": "./dist"
+  },
+  // custom_domain にすると、DNS レコードと証明書は Cloudflare がデプロイ時に作成する
+  "routes": [{ "pattern": "claude-exam.minatoproject.com", "custom_domain": true }]
+}

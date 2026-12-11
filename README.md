@@ -31,22 +31,15 @@ npm run build    # dist/ に出力
 
 ### Cloudflare Workers（静的アセット）
 
-`wrangler.jsonc` の例:
-
-```jsonc
-{
-  "name": "claude-certified-exam",
-  "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./dist" }
-}
-```
+設定はリポジトリ直下の `wrangler.jsonc`。サブドメインは同ファイルの `routes`（`custom_domain: true`）で割り当てる。最新の Wrangler は Node.js 22.19.0 以上が必要。
 
 ```powershell
 npm run build
+npx wrangler login   # 初回のみ
 npx wrangler deploy
 ```
 
-カスタムドメインは Workers の設定から `minatoproject.com` のサブドメインを割り当てる。
+通常は Workers Builds（Cloudflare の Git 連携）により、`master` への push で自動デプロイされる。ビルド設定はダッシュボード側にあり、ビルドコマンドは `npm run build`、デプロイコマンドは `npx wrangler deploy`。Node.js のバージョンは `.node-version` で指定する。
 
 ### AWS（CloudFront + S3）
 

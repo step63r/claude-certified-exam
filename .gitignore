@@ -25,3 +25,6 @@ dist-ssr
 
 docs/*
 !docs/.gitkeep
+
+# Wrangler のローカル状態
+.wrangler
