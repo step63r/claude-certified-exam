@@ -58,4 +58,13 @@ describe.each(EXAMS)('問題バンク $label', (exam) => {
     }).length
     expect(longest / questions.length).toBeLessThanOrEqual(0.5)
   })
+
+  it('正解の選択肢が最短である問題も一定数ある（「最も短い選択肢を外す」で絞れないこと）', () => {
+    if (questions.length < 20) return
+    const shortest = questions.filter((q) => {
+      const lens = q.choices.map((c) => c.text.length)
+      return lens.every((len, i) => i === q.answer || lens[q.answer] < len)
+    }).length
+    expect(shortest / questions.length).toBeGreaterThanOrEqual(0.05)
+  })
 })
