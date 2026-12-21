@@ -126,13 +126,20 @@ function Session({ exam, count }: { exam: Exam; count: number }) {
 
       <Card>
         <CardHeader className="space-y-2">
-          <div className="flex flex-wrap gap-2">
+          {/* min-w-0 がないと、折り返さないバッジの幅に合わせてカードの列が広がり、問題文まで見切れる */}
+          <div className="flex min-w-0 flex-wrap gap-2">
             {domain && (
-              <Badge variant="secondary">
-                単元{domain.id}: {domain.nameJa}
+              <Badge variant="secondary" className="max-w-full">
+                <span className="truncate">
+                  単元{domain.id}: {domain.nameJa}
+                </span>
               </Badge>
             )}
-            {scenario && <Badge variant="outline">シナリオ: {scenario.nameJa}</Badge>}
+            {scenario && (
+              <Badge variant="outline" className="max-w-full">
+                <span className="truncate">シナリオ: {scenario.nameJa}</span>
+              </Badge>
+            )}
           </div>
           <p className="whitespace-pre-wrap leading-relaxed">{question.stem}</p>
         </CardHeader>
